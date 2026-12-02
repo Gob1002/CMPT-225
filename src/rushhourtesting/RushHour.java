@@ -17,7 +17,7 @@ public class RushHour
 
 	public final static int size = 6;
 
-	private class Car
+	public class Car
 	{
 		private char name;
 		public int dir;
@@ -55,6 +55,14 @@ public class RushHour
 	char board[][];
 
 	Map<Character, Car> cars;
+
+	/*
+	 * Made by Tavin
+	 */
+	public RushHour(RushHour other) {
+		this.board = other.board.clone();
+		this.cars = other.cars.clone();
+	}
 
 
 	public RushHour(String fileName) throws FileNotFoundException {
@@ -244,6 +252,18 @@ public class RushHour
 		else
 			throw new BadBoardException("board[" + i + "][" + j + "j]");
 		
+	}
+
+	/**
+	 * @return the unique "hash" for the board state to be used for graph nodes.
+	 * I know this isn't an actual hash but it's guaranteed to be a unique string by it's nature
+	 * made by Tavin
+	 */
+	public String getBoardStateHash() {
+		String chars = "";
+		for(int i = 0; i < size; i++) {
+			chars += new String(board[i]);
+		}
 	}
 
 	/**
