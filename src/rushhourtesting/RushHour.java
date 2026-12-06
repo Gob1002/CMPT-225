@@ -19,7 +19,7 @@ public class RushHour
 
 	public class Car
 	{
-		private char name;
+		public char name;
 		public int dir;
 		public int topLeftX;
 		public int topLeftY;
@@ -52,9 +52,9 @@ public class RushHour
 
 	}
 
-	char board[][];
+	public char board[][];
 
-	Map<Character, Car> cars;
+	public Map<Character, Car> cars;
 
 	/*
 	 * Made by Tavin
@@ -273,6 +273,16 @@ public class RushHour
 	public boolean isSolved() {
 		Car xCar = cars.get('X');
 		return (xCar.topLeftX+xCar.length == size);
+	}
+
+	public boolean canMove(Car car, int direction, int dist){ //by Alan
+		try {
+			this.checkLegalMove(car, direction, dist);
+			return true;
+		}
+		catch(IllegalMoveException e){
+			return false;
+		}
 	}
 	
 }
