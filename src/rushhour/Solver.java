@@ -1,6 +1,7 @@
 package rushhour;
 
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -17,11 +18,22 @@ import rushhourtesting.RushHour;
 
 public class Solver
 {
-		private Queue<RushHour> stateQueue = new LinkedList<>();
+
+		private static class State {
+    	RushHour board;
+    	ArrayList<String> moves;
+
+    	State(RushHour board, ArrayList<String> moves) {
+        	this.board = board;
+        	this.moves = moves;
+    	}
+	}
+		private Queue<State> stateQueue = new LinkedList<>();
 		//private Map<String, Node> visited = new HashMap<>();
 
 		// O(1) to add and check
 		HashSet<String> stateHistory = new HashSet<>();
+
 
 	/*
 	 * Made by Tavin
@@ -38,7 +50,7 @@ public class Solver
 
 	private void solve(RushHour game) { //by Alan
 
-		this.stateQueue.add(game);
+		this.stateQueue.add(new State(game, new ArrayList<>());
 		int popped = 0;
 
 		//Forgeting this part was very frustrating
@@ -46,12 +58,17 @@ public class Solver
 		stateHistory.add(startHash);
 
 		while(!stateQueue.isEmpty()) {			
-			RushHour current = stateQueue.remove(); //remove the board and enqeue all boards attainable from 1 move that havent been added yet
+			State currentState = stateQueue.remove(); //remove the board and enqeue all boards attainable from 1 move that havent been added yet
+			RushHour current = currentState.board;
+
 			popped++;
 
 			if(current.isSolved()){
 				//rebuild path and write the moves and return it
+
 				System.out.println("Board was solved");
+				System.out.println(currentState.moves);
+				
 				return;
 			}
 
