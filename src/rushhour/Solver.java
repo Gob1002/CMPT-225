@@ -1,6 +1,10 @@
 package rushhour;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -48,7 +52,7 @@ public class Solver
 		return true;
 	}
 
-	private void solve(RushHour game) { //by Alan
+	private void solve(RushHour game, String outputPath) { //by Alan
 
 		this.stateQueue.add(new State(game, new ArrayList<>()));
 		int popped = 0;
@@ -64,9 +68,25 @@ public class Solver
 			popped++;
 
 			if(current.isSolved()){
-				//rebuild path and write the moves and return it
-				System.out.println("Board was solved in " + popped + " state checks");
-				System.out.println(currentState.moves);
+				Path path = Path.of(outputPath);
+
+				try {
+					//Clear file
+					Files.writeString(path,	"");
+
+					// Creates the file if it doesn't exist, or overwrites it if it does
+					for(String str : currentState.moves) {
+						Files.writeString(
+							path,
+							str + System.lineSeparator(),
+							StandardOpenOption.CREATE,
+							// Don't overite the file
+							StandardOpenOption.APPEND
+						);
+					}
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
 				return;
 			}
@@ -128,8 +148,10 @@ public class Solver
 			//RushHour game = new RushHour(args[0]);
 
 			// TESTING ONLY
-			RushHour game = new RushHour("CMPT-225/src/boards/A04.txt");
-		 	solver.solve(game);
+			RushHour game = new RushHour("src/boards/A01.txt");
+
+			// Use "solution.sol" for testing instead of args[1]
+		 	solver.solve(game, args[1]);
 		}
 
 	}
