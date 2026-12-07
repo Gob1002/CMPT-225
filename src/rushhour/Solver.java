@@ -50,7 +50,7 @@ public class Solver
 
 	private void solve(RushHour game) { //by Alan
 
-		this.stateQueue.add(new State(game, new ArrayList<>());
+		this.stateQueue.add(new State(game, new ArrayList<>()));
 		int popped = 0;
 
 		//Forgeting this part was very frustrating
@@ -66,6 +66,8 @@ public class Solver
 			if(current.isSolved()){
 				//rebuild path and write the moves and return it
 				System.out.println("Board was solved in " + popped + " state checks");
+				System.out.println(currentState.moves);
+
 				return;
 			}
 
@@ -81,6 +83,8 @@ public class Solver
 					directions = new int[] {RushHour.UP, RushHour.DOWN};
 				}
 
+				char[] directionNames = {'U','D','L','R'};
+
 				for(int direction : directions){
 					int dist = 1;
 					while(current.canMove(car, direction, dist)){
@@ -92,7 +96,12 @@ public class Solver
 						}
 
 						if(checkUniqueState(next)){
-							stateQueue.add(next);
+							ArrayList<String> nextMoves = new ArrayList<>(currentState.moves); //if the board is unique then make a new state object
+							nextMoves.add("" + car.name + directionNames[direction] + dist); //add the move that was made
+
+							State nextState = new State(next, nextMoves);
+
+							stateQueue.add(nextState);
 							System.out.println("Added new state");
 						}
 
@@ -119,7 +128,7 @@ public class Solver
 			//RushHour game = new RushHour(args[0]);
 
 			// TESTING ONLY
-			RushHour game = new RushHour("src/boards/A05.txt");
+			RushHour game = new RushHour("CMPT-225/src/boards/A04.txt");
 		 	solver.solve(game);
 		}
 
