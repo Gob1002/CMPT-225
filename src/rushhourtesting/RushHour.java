@@ -39,6 +39,17 @@ public class RushHour
 			this.length = len;
 		}
 
+		/*
+		 * Copy constructor made by Tavin
+		 */
+		public Car(Car other) {
+			this.name = other.name;
+			this.dir = other.dir;
+			this.topLeftY = other.topLeftY;
+			this.topLeftX = other.topLeftX;
+			this.length = other.length;
+		}
+
 		@Override
 		public boolean equals(Object other) {
 			if (other == null)
@@ -61,7 +72,13 @@ public class RushHour
 	 */
 	public RushHour(RushHour other) {
 		this.board = other.board.clone();
-		this.cars = new HashMap<>(other.cars);
+		for(int i = 0; i < 6; i++) {
+			this.board[i] = other.board[i].clone();
+		}
+		this.cars = new HashMap<Character, Car>();
+
+		//Deep copy (shallow copy caused lots of issues lol)
+		other.cars.forEach((key, value) -> this.cars.put(key, new Car(value)));
 	}
 
 
