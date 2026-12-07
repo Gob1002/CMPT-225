@@ -51,7 +51,7 @@ public class Solver
 
 			if(current.isSolved()){
 				//rebuild path and write the moves and return it
-				System.out.println("Board was solved");
+				System.out.println("Board was solved in " + popped + " state checks");
 				return;
 			}
 
@@ -105,7 +105,7 @@ public class Solver
 			//RushHour game = new RushHour(args[0]);
 
 			// TESTING ONLY
-			RushHour game = new RushHour("src/boards/A00.txt");
+			RushHour game = new RushHour("src/boards/A05.txt");
 		 	solver.solve(game);
 		}
 
