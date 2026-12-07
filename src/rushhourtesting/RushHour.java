@@ -61,7 +61,7 @@ public class RushHour
 	 */
 	public RushHour(RushHour other) {
 		this.board = other.board.clone();
-		this.cars = other.cars.clone();
+		this.cars = new HashMap<>(other.cars);
 	}
 
 
@@ -264,6 +264,7 @@ public class RushHour
 		for(int i = 0; i < size; i++) {
 			chars += new String(board[i]);
 		}
+		return chars;
 	}
 
 	/**

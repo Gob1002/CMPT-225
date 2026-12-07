@@ -21,7 +21,7 @@ public class Solver
 		//private Map<String, Node> visited = new HashMap<>();
 
 		// O(1) to add and check
-		HashSet<String> stateHistory;
+		HashSet<String> stateHistory = new HashSet<>();
 
 	/*
 	 * Made by Tavin
@@ -38,27 +38,28 @@ public class Solver
 
 	private void solve(RushHour game) { //by Alan
 
-		// Add initial starting board, idk what the file should be 
-		// this could be something you do, it's probably just reading the assignment
-		// I'm lazy tho
-
 		this.stateQueue.add(game);
-		//make sure to mark it as visited
+		int popped = 0;
 
+		//Forgeting this part was very frustrating
+		String startHash = game.getBoardStateHash();
+		stateHistory.add(startHash);
 
-		while(!stateQueue.isEmpty()) {
-			
+		while(!stateQueue.isEmpty()) {			
 			RushHour current = stateQueue.remove(); //remove the board and enqeue all boards attainable from 1 move that havent been added yet
+			popped++;
 
 			if(current.isSolved()){
 				//rebuild path and write the moves and return it
+				System.out.println("Board was solved");
+				return;
 			}
 
 			//for car in cars 
 			for(RushHour.Car car : current.cars.values()){
 				char name = car.name;
-
 				int[] directions;
+
 				if (car.dir == RushHour.HORIZONTAL) {
 					directions = new int[] {RushHour.LEFT, RushHour.RIGHT};
 				} 
@@ -71,44 +72,42 @@ public class Solver
 					while(current.canMove(car, direction, dist)){
 						RushHour next = new RushHour(current);
 						try {
-                            next.makeMove(name, direction, dist);
-                        } catch (IllegalMoveException e) {
-                            throw new RuntimeException(e); 
-                        }
+								next.makeMove(name, direction, dist);
+						} catch (IllegalMoveException e) {
+								throw new RuntimeException(e); 
+						}
 
 						if(checkUniqueState(next)){
 							stateQueue.add(next);
-
+							System.out.println("Added new state");
 						}
 
 						dist++;
-
-
 					}
-					
-					
-
 				}
-		
-
 			}
-
 				//move cars
 				//Hello,
 				// for each car move in either direction, use checkLegalMove() and checkUniqueState() 
 				// if both functions return true add to queue, else return (base case?)
 		}
+		System.out.println("Queue emptied without solving. Total popped: " + popped);
 	}
 
 
 	
 
-	public static void main(String[] args) throws FileNotFoundException {
-		//Board board = new Board(args[0]); my thingy
+		public static void main(String[] args) throws FileNotFoundException {
+			//Board board = new Board(args[0]); my thingy
+			Solver solver = new Solver();
 
-		RushHour game = new RushHour(args[0]);
-		//solve(game);
-	}
+			// ACUTAL BOARD
+			//RushHour game = new RushHour(args[0]);
+
+			// TESTING ONLY
+			RushHour game = new RushHour("src/boards/A00.txt");
+		 	solver.solve(game);
+		}
 
 	}
 
