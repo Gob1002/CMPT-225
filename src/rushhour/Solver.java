@@ -6,19 +6,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.Map;
 import java.util.Queue;
-
-import org.w3c.dom.Node;
-
 import rushhourtesting.IllegalMoveException;
-//ALAN these imports are not resolving for some reason.
-//my lsp could just be bugging tho
 import rushhourtesting.RushHour;
-//import rushhourtesting.Car;
+
 
 public class Solver
 {
@@ -33,7 +26,6 @@ public class Solver
     	}
 	}
 		private Queue<State> stateQueue = new LinkedList<>();
-		//private Map<String, Node> visited = new HashMap<>();
 
 		// O(1) to add and check
 		HashSet<String> stateHistory = new HashSet<>();
@@ -52,7 +44,12 @@ public class Solver
 		return true;
 	}
 
-	private void solve(RushHour game, String outputPath) { //by Alan
+	/*
+	* Algorithm made by Alan returns the moves needed to solve the given puzzle
+	* File writing by Tavin
+	*/
+
+	private void solve(RushHour game, String outputPath) { 
 
 		this.stateQueue.add(new State(game, new ArrayList<>()));
 		int popped = 0;
@@ -91,8 +88,8 @@ public class Solver
 				return;
 			}
 
-			//for car in cars 
-			for(RushHour.Car car : current.cars.values()){
+			
+			for(RushHour.Car car : current.cars.values()){ //for car in cars 
 				char name = car.name;
 				int[] directions;
 
@@ -105,9 +102,9 @@ public class Solver
 
 				char[] directionNames = {'U','D','L','R'};
 
-				for(int direction : directions){
+				for(int direction : directions){  //check both directions
 					int dist = 1;
-					while(current.canMove(car, direction, dist)){
+					while(current.canMove(car, direction, dist)){ //go as far as possible in each direction
 						RushHour next = new RushHour(current);
 						try {
 								next.makeMove(name, direction, dist);
@@ -125,31 +122,25 @@ public class Solver
 							System.out.println("Added new state");
 						}
 
-						dist++;
+						dist++; //will keep increasing the distance each time until the car is blocked in that direction. 
 					}
 				}
 			}
-				//move cars
-				//Hello,
-				// for each car move in either direction, use checkLegalMove() and checkUniqueState() 
-				// if both functions return true add to queue, else return (base case?)
 		}
 		System.out.println("Queue emptied without solving. Total popped: " + popped);
 	}
 
 
 	
-
 		public static void main(String[] args) throws FileNotFoundException {
-			//Board board = new Board(args[0]); my thingy
 			Solver solver = new Solver();
 
 			// ACUTAL BOARD
-			//RushHour game = new RushHour(args[0]);
+			RushHour game = new RushHour(args[0]);
 
 			// TESTING ONLY
-			RushHour game = new RushHour("src/boards/A01.txt");
-
+			//RushHour game = new RushHour("CMPT-225/src/boards/A05.txt");
+			
 			// Use "solution.sol" for testing instead of args[1]
 		 	solver.solve(game, args[1]);
 		}

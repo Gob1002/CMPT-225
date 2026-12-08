@@ -293,7 +293,12 @@ public class RushHour
 		return (xCar.topLeftX+xCar.length == size);
 	}
 
-	public boolean canMove(Car car, int direction, int dist){ //by Alan
+	/*
+	* by Alan
+	* essentially same as CheckLegalMove() but returns a boolean instead of throwing an exception
+	* Makes things more simple in the solve algorithm
+	*/
+	public boolean canMove(Car car, int direction, int dist){ 
 		try {
 			this.checkLegalMove(car, direction, dist);
 			return true;
